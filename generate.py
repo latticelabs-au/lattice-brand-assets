@@ -17,7 +17,7 @@ def glyph_path(char):
     return pen.getCommands(), glyf[gn].width
 
 GLYPHS = {}
-for c in "LATICEOKBS":
+for c in "LATICEOKBSRN":
     GLYPHS[c] = glyph_path(c)
 
 # ============================================================
@@ -138,11 +138,14 @@ LABS_DARK  = ("#39c3cd", "#13263b", "#39c3cd", "#7ab8c4", "#39c3cd")
 LABS_LIGHT = ("#0b8291", "#13263b", "#fffefe", "#122638", "#0b8291")
 LOOK_DARK  = ("#ea580c", "#292524", "#ea580c", "#fafaf9", "#ea580c")
 LOOK_LIGHT = ("#c2410c", "#292524", "#fffefe", "#1c1917", "#c2410c")
+# Lattice Learn (W17) — emerald accent, distinct from Look orange + Labs teal.
+LEARN_DARK  = ("#10b981", "#06231d", "#10b981", "#ecfdf5", "#10b981")
+LEARN_LIGHT = ("#059669", "#06231d", "#fffefe", "#06231d", "#059669")
 
 SIZES = [16, 24, 32, 48, 64, 96, 128, 180, 256, 512, 1024]
 
 print("=== ICONS (transparent only — no backgrounds) ===")
-for brand, dark, light in [("labs", LABS_DARK, LABS_LIGHT), ("look", LOOK_DARK, LOOK_LIGHT)]:
+for brand, dark, light in [("labs", LABS_DARK, LABS_LIGHT), ("look", LOOK_DARK, LOOK_LIGHT), ("learn", LEARN_DARK, LEARN_LIGHT)]:
     for size in SIZES:
         # Dark-context version (bright color, for use on dark backgrounds)
         write(f"{OUT}/{brand}/icon/{brand}-icon-{size}-for-dark-bg.svg",
@@ -155,6 +158,7 @@ print("\n=== WIDE LOGOS (transparent, vectorised text) ===")
 for brand, word_bot, dark, light in [
     ("labs", "LABS", LABS_DARK, LABS_LIGHT),
     ("look", "LOOK", LOOK_DARK, LOOK_LIGHT),
+    ("learn", "LEARN", LEARN_DARK, LEARN_LIGHT),
 ]:
     write(f"{OUT}/{brand}/wide/{brand}-wide-for-dark-bg.svg",
           make_wide(dark[0], dark[1], dark[2], dark[3], dark[4], "LATTICE", word_bot))
@@ -165,13 +169,14 @@ print("\n=== SOCIAL / OG (1200x630 — with background options) ===")
 for brand, word_bot, dark, light in [
     ("labs", "LABS", LABS_DARK, LABS_LIGHT),
     ("look", "LOOK", LOOK_DARK, LOOK_LIGHT),
+    ("learn", "LEARN", LEARN_DARK, LEARN_LIGHT),
 ]:
     # Transparent
     write(f"{OUT}/{brand}/social/{brand}-og-transparent.svg",
           make_social(dark[0], dark[1], dark[2], dark[3], dark[4], "LATTICE", word_bot))
 
     # With dark bg
-    bg_dark = "#0c1e2e" if brand == "labs" else "#1c1917"
+    bg_dark = "#0c1e2e" if brand == "labs" else ("#06231d" if brand == "learn" else "#1c1917")
     svg = make_social(dark[0], dark[1], dark[2], dark[3], dark[4], "LATTICE", word_bot)
     svg = svg.replace('viewBox="0 0 1200 630">',
         f'viewBox="0 0 1200 630">\n  <rect width="1200" height="630" fill="{bg_dark}"/>')
