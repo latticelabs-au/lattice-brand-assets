@@ -9,6 +9,7 @@ Official logos, app icons and social images for Lattice Labs and its products:
 | **Lattice Learn** | The learning management system (LMS) built into Lattice Look | `#10b981` emerald | `#059669` |
 | **Lattice Listen** | A Lattice Labs product | `#6b62ff` indigo | `#3c30f8` |
 | **Lattice Log** | Field companion app to Lattice Look. Its mark is split diagonally, red and white (red and dark ink on light backgrounds) | `#ef4444` red | `#dc2626` |
+| **Prestissimo** | Apple Music player for the terminal | `#fa2d55` rose | `#e11d48` |
 
 Every SVG is font-independent: wordmarks and monograms are drawn as outlines, so the marks render the same everywhere, with no fonts installed.
 

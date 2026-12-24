@@ -203,6 +203,10 @@ LISTEN_LIGHT = ("#3c30f8", "#120f3d", "#fffefe", "#120f3d", "#3c30f8")
 LOG_DARK  = ("#ef4444", "#2a0e0e", "#ef4444", "#fef2f2", "#ef4444")
 LOG_LIGHT = ("#dc2626", "#2a0e0e", "#fffefe", "#2a0e0e", "#dc2626")
 
+# Prestissimo: rose, for the Apple Music player for the terminal. Icons only.
+PRESTISSIMO_DARK = ("#fa2d55", "#2b0a14", "#fa2d55", "#fff1f3", "#fa2d55")
+PRESTISSIMO_LIGHT = ("#e11d48", "#2b0a14", "#fffefe", "#2b0a14", "#e11d48")
+
 # (brand, top word, bottom word, dark, light, dark OG background, monogram)
 BRANDS = [
     ("labs", "LATTICE", "LABS", LABS_DARK, LABS_LIGHT, "#0c1e2e", MONOGRAM_LL),
@@ -212,10 +216,15 @@ BRANDS = [
     ("log", "LATTICE", "LOG", LOG_DARK, LOG_LIGHT, "#2a0e0e", MONOGRAM_LL),
 ]
 
+# Products with an icon set only: (brand, dark, light, monogram)
+ICON_ONLY = [
+    ("prestissimo", PRESTISSIMO_DARK, PRESTISSIMO_LIGHT, MONOGRAM_LL),
+]
+
 SIZES = [16, 24, 32, 48, 64, 96, 128, 180, 256, 512, 1024]
 
 print("=== ICONS (transparent only, no backgrounds) ===")
-for brand, _, _, dark, light, _, mono in BRANDS:
+for brand, dark, light, mono in ICON_ONLY + [(b[0], b[3], b[4], b[6]) for b in BRANDS]:
     for size in SIZES:
         # Dark-context version (bright color, for use on dark backgrounds)
         write(f"{OUT}/{brand}/icon/{brand}-icon-{size}-for-dark-bg.svg",
